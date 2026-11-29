@@ -1107,6 +1107,219 @@
       .fc2{right:4px}
       .sticky-cta{left:18px;text-align:center}
     }
+
+    /* Responsive improvements for phones and tablets */
+    .mobile-nav-panel{display:none}
+    .mobile-toggle{align-items:center;gap:8px;min-height:44px}
+    .mobile-toggle .menu-icon{font-size:18px;line-height:1}
+    .mobile-toggle[aria-expanded="true"]{background:var(--accent);color:#172033}
+
+    @media (max-width:1050px){
+      header .container{width:min(100% - 32px,1240px)}
+      .nav{gap:12px}
+      .nav-actions{margin-left:auto}
+      .mobile-nav-panel:not([hidden]){
+        display:grid;
+        gap:4px;
+        padding:12px;
+        margin:0 0 14px;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:20px;
+        box-shadow:var(--shadow-sm);
+        max-height:min(72vh,620px);
+        overflow-y:auto;
+        overscroll-behavior:contain;
+      }
+      .mobile-nav-panel>a,
+      .mobile-nav-panel summary{
+        display:block;
+        padding:12px 14px;
+        border-radius:12px;
+        color:var(--primary);
+        font-size:15px;
+        font-weight:850;
+        cursor:pointer;
+      }
+      .mobile-nav-panel>a:active,
+      .mobile-nav-panel summary:active{background:var(--soft)}
+      .mobile-nav-panel details{padding:0;background:transparent;border:0;box-shadow:none}
+      .mobile-nav-panel details[open]{background:var(--soft);border-radius:14px}
+      .mobile-nav-panel details>a{
+        display:block;
+        padding:9px 18px 9px 28px;
+        color:var(--secondary);
+        font-size:14px;
+        font-weight:700;
+      }
+      .mobile-nav-panel .mobile-nav-cta{
+        margin-top:6px;
+        text-align:center;
+        color:#172033;
+        background:var(--accent);
+        font-weight:950;
+      }
+      .section{padding:76px 0}
+      .hero-left{padding:56px 0 24px}
+      .hero-stage{min-height:530px}
+      .quick-menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .seo-pages{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .process-grid,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .service-showcase{min-height:0}
+      .shape-zone{max-width:100%}
+    }
+
+    @media (max-width:650px){
+      html{scroll-padding-top:82px}
+      body{font-size:15px}
+      .container{width:min(100% - 32px,1240px)}
+      .announcement{font-size:11px;line-height:1.45}
+      .announcement .container{justify-content:center;text-align:center;gap:3px;padding:8px 0}
+      .announcement .container span{width:100%}
+      header .container{width:calc(100% - 24px)}
+      .nav{padding:9px 0;gap:8px;min-height:66px}
+      .brand{min-width:0;gap:0}
+      .brand-logo{width:126px;height:52px;object-fit:contain}
+      .nav-actions{gap:7px}
+      .nav-actions>.btn{display:none}
+      .mobile-toggle{display:inline-flex;padding:10px 12px;font-size:13px;border-radius:11px}
+      .mobile-nav-panel:not([hidden]){margin-bottom:10px;padding:9px}
+      .section{padding:58px 0}
+      .section-head{margin-bottom:30px}
+      .section-head p,.hero-text{font-size:16px}
+      h1{font-size:clamp(35px,10vw,48px);line-height:1.04;letter-spacing:-1.8px;margin-bottom:18px}
+      h2{font-size:clamp(29px,8vw,38px);letter-spacing:-1.2px}
+      .hero{min-height:0}
+      .hero-left{padding:48px 0 12px}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+      .hero-actions .btn{width:100%;white-space:normal;text-align:center}
+      .hero-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:24px}
+      .hero-stat{padding:12px 8px;border-radius:15px;text-align:center}
+      .hero-stat b{font-size:22px}
+      .hero-stat span{font-size:9px;line-height:1.35}
+      .hero-stage{min-height:420px;margin:0 -4px}
+      .orbit,.orbit2{inset:42px}
+      .main-card{width:calc(100% - 22px);padding:15px;border-radius:24px}
+      .main-card-head{gap:8px;margin-bottom:12px}
+      .main-card-head b{font-size:17px}
+      .main-card-head small{font-size:11px}
+      .visual-panel{padding:17px;border-radius:19px}
+      .growth-line{height:115px;gap:8px}
+      .mini-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+      .mini-metric{padding:10px;border-radius:13px;font-size:12px}
+      .mini-metric small{font-size:10px}
+      .float-chip{font-size:10px;padding:8px 10px}
+      .fc1{top:14px;left:2px}
+      .fc2{top:48px;right:0}
+      .fc3{left:0;bottom:34px}
+      .fc4{right:0;bottom:8px}
+      .quick-menu-section{margin-top:18px}
+      .quick-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px;border-radius:21px}
+      .quick-item{min-height:100px;padding:13px;border-radius:16px}
+      .quick-item b{font-size:14px}
+      .quick-item span{font-size:11px}
+      .quick-icon{width:36px;height:36px;margin-bottom:7px}
+      .two,.three,.four,.service-spotlight,.magic-grid,.case-slide,.testimonials,.contact-card{grid-template-columns:minmax(0,1fr)}
+      .story-card,.service-showcase,.case-panel,.contact-card,.testimonial-card{padding:22px;border-radius:25px}
+      .story-card h3{font-size:27px}
+      .image-composition{min-height:360px}
+      .photo-main{width:82%;right:0}
+      .photo-small{width:52%;left:0}
+      .fake-photo{height:210px}
+      .photo-small .fake-photo{height:145px}
+      .service-nav{padding:10px;border-radius:22px}
+      .service-nav-btn{padding:14px;font-size:13px;border-radius:14px}
+      .service-nav-btn.active,.service-nav-btn:hover{transform:none}
+      .service-showcase{min-height:0}
+      .service-showcase h3,.case-slide h3{font-size:29px}
+      .chip-grid,.magic-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .chip{padding:11px 9px;font-size:12px;overflow-wrap:anywhere}
+      .shape-zone{height:145px}
+      .carousel{gap:12px;padding:6px 2px 22px}
+      .card-slide{flex:0 0 min(86vw,340px);min-width:0;padding:21px;border-radius:23px}
+      .card-slide h3{font-size:21px}
+      .magic-visual{min-height:340px;padding:18px;border-radius:25px}
+      .workflow-node{padding:10px 11px;font-size:12px;border-radius:15px}
+      .n1{top:28px;left:15px}
+      .n2{top:86px;right:15px}
+      .n3{bottom:83px;left:18px}
+      .n4{bottom:25px;right:15px}
+      .center-orb{width:94px;height:94px;border-radius:27px;font-size:19px}
+      .case-panel{padding:22px}
+      .case-slide.active{display:grid}
+      .case-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      .case-stat{padding:10px}
+      .case-stat b{font-size:21px}
+      .case-stat span{font-size:10px}
+      .report{padding:12px}
+      .report-row{padding:11px;font-size:12px;gap:8px}
+      .seo-pages,.process-grid,.project-grid{grid-template-columns:minmax(0,1fr)}
+      .seo-card,.process-card,.project-card{padding:20px}
+      .experience-row{padding:20px 8px}
+      .experience-title h3{font-size:20px}
+      .testimonial-card p{font-size:17px}
+      .contact-card{gap:20px;padding:22px}
+      .contact-card p{font-size:15px}
+      .form{padding:15px;border-radius:20px}
+      .form input,.form textarea,.form select{font-size:16px;padding:13px}
+      .footer-grid{grid-template-columns:1fr;gap:22px}
+      .footer-brand-logo{width:155px;height:76px}
+      footer{padding:42px 0 20px}
+      .sticky-cta{left:12px;right:12px;bottom:12px;padding:13px 16px;font-size:14px}
+      .review-note{padding:20px}
+      details{padding:15px 17px}
+      summary{font-size:15px}
+    }
+
+    @media (max-width:380px){
+      .brand-logo{width:108px}
+      .mobile-toggle{padding:9px 10px}
+      .hero-strip{gap:5px}
+      .hero-stat{padding:10px 5px}
+      .hero-stat span{font-size:8px}
+      .chip-grid,.magic-list{grid-template-columns:1fr}
+      .case-stats{grid-template-columns:1fr}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+
+
+    /* RCUBE ELITE: mobile-only presentation refinements */
+    @media (max-width:650px){
+      /* Keep the hero copy and CTA, but remove the decorative dashboard artwork on phones. */
+      .hero-stage{display:none!important}
+
+      /* Turn the existing service selector into a clean accordion.
+         Desktop markup and desktop two-column presentation remain unchanged. */
+      .service-spotlight{display:block}
+      .service-nav{display:grid;grid-template-columns:1fr;gap:12px;padding:0;background:transparent;border:0;box-shadow:none}
+      .service-mobile-item{width:100%;min-width:0}
+      .service-mobile-item .service-nav-btn{
+        width:100%;min-height:68px;padding:18px 20px;border-radius:18px;
+        text-align:left;font-size:15px;box-shadow:0 10px 26px rgba(45,72,114,.07);
+      }
+      .service-mobile-item .service-nav-btn.active{
+        background:var(--primary);color:#fff;transform:none;
+      }
+      .service-mobile-item .service-nav-btn span{margin-left:auto;flex:0 0 auto}
+      .service-mobile-item .service-content{
+        display:none;margin-top:10px;padding:22px;border-radius:24px;
+        color:#fff;background:
+          radial-gradient(circle at 82% 13%,rgba(245,158,11,.22),transparent 28%),
+          linear-gradient(135deg,var(--primary),#11223b);
+        box-shadow:var(--shadow);
+      }
+      .service-mobile-item .service-content.active{display:block!important}
+      .service-mobile-item .service-content h3{font-size:25px;line-height:1.15;margin:0 0 12px;color:#fff}
+      .service-mobile-item .service-content p{font-size:15px;line-height:1.65;color:#dbeafe;margin:0 0 18px}
+      .service-mobile-item .chip-grid{grid-template-columns:1fr;gap:9px}
+      .service-mobile-item .chip{padding:13px 14px;font-size:14px;border-radius:14px}
+      .service-showcase{display:none!important}
+    }
+
   </style>
 
   <script type="application/ld+json">
@@ -1125,8 +1338,8 @@
 <body>
   <div class="announcement">
     <div class="container">
-      <span><b>Free Growth Audit:</b> Amazon PPC • Listing SEO • Website Conversion • Website SEO</span>
-      <span>Digital Agency for E-commerce Brands</span>
+      <span><b>Free Growth Audit:</b> Amazon PPC • Listing SEO • Website Conversion • Account Health</span>
+      <span>Premium Digital Agency for E-commerce Brands</span>
     </div>
   </div>
 
@@ -1177,9 +1390,35 @@
 
         <div class="nav-actions">
           <a class="btn btn-primary" href="tel:+919328510981">Request Call</a>
-          <button class="mobile-toggle">Menu</button>
+          <button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobileNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Menu</span></button>
         </div>
       </nav>
+      <div class="mobile-nav-panel" id="mobileNav" hidden>
+        <a href="#home">Home</a>
+        <details>
+          <summary>Digital Marketing</summary>
+          <a href="#services">Social Media Management</a>
+          <a href="#services">Website Design</a>
+          <a href="#services">Google Ads / PPC</a>
+          <a href="#services">SEO Optimization</a>
+          <a href="#services">Content Marketing</a>
+        </details>
+        <details>
+          <summary>E-commerce Services</summary>
+          <a href="#services">Amazon Store Setup</a>
+          <a href="#services">Amazon PPC Service</a>
+          <a href="#services">FBA Startup Programme</a>
+          <a href="#services">Amazon Brand Registry</a>
+          <a href="#services">Amazon Account Management</a>
+          <a href="#services">Virtual Staff</a>
+          <a href="#services">Social E-commerce Shop Setup</a>
+        </details>
+        <a href="#about">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact Us</a>
+        <a class="mobile-nav-cta" href="https://wa.me/919328510981?text=Hello%20RCUBE%20ELITE%2C%20I%20am%20interested%20in%20your%20services.%20Please%20contact%20me." target="_blank" rel="noopener">Get a Free Consultation</a>
+      </div>
     </div>
   </header>
 
@@ -1457,7 +1696,7 @@
       <div class="container">
         <div class="section-head">
           <span class="tag">FAQ</span>
-          <h2>Questions Clients Ask Before Working</h2>
+          <h2>Questions Clients Ask Before Working </h2>
           <p>FAQ content helps build trust and supports SEO depth.</p>
         </div>
 
@@ -1535,7 +1774,7 @@
 <div>
           <h4>Services</h4>
           <a href="#services">Amazon Management</a>
-          <a href="#services">Google & Meta Ads </a>
+          <a href="#services">Google & Meta Ads</a>
           <a href="#services">Website Design</a>
           <a href="#services">SEO Services</a>
         </div>
@@ -1552,27 +1791,106 @@
   </footer>
 
   <script>
-    const serviceButtons = document.querySelectorAll('.service-nav-btn');
-    const serviceContents = document.querySelectorAll('.service-content');
+    // Accessible mobile navigation
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const mobileNav = document.getElementById('mobileNav');
+
+    if (mobileToggle && mobileNav) {
+      const closeMobileNav = () => {
+        mobileNav.hidden = true;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+        mobileToggle.querySelector('.menu-icon').textContent = '☰';
+        mobileToggle.querySelector('.menu-label').textContent = 'Menu';
+      };
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+        mobileNav.hidden = isOpen;
+        mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+        mobileToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        mobileToggle.querySelector('.menu-icon').textContent = isOpen ? '☰' : '✕';
+        mobileToggle.querySelector('.menu-label').textContent = isOpen ? 'Menu' : 'Close';
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMobileNav);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMobileNav();
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1050) closeMobileNav();
+      });
+    }
+
+    const serviceNav = document.querySelector('.service-nav');
+    const serviceShowcase = document.querySelector('.service-showcase');
+    const serviceButtons = Array.from(document.querySelectorAll('.service-nav-btn'));
+    const serviceContents = Array.from(document.querySelectorAll('.service-content'));
     const shapeZone = document.getElementById('shapeZone');
+    const serviceMedia = window.matchMedia('(max-width: 650px)');
+    const serviceMobileItems = [];
+
+    function setActiveService(button, allowCollapse = false) {
+      const target = document.getElementById('svc-' + button.dataset.service);
+      const wasActive = button.classList.contains('active');
+      const shouldOpen = !(allowCollapse && wasActive);
+
+      serviceButtons.forEach(item => {
+        item.classList.toggle('active', shouldOpen && item === button);
+        item.setAttribute('aria-expanded', String(shouldOpen && item === button));
+      });
+      serviceContents.forEach(content => {
+        const isTarget = shouldOpen && content === target;
+        content.classList.toggle('active', isTarget);
+        content.style.display = isTarget ? 'block' : 'none';
+      });
+
+      if (shouldOpen && shapeZone && !serviceMedia.matches) {
+        createShape(button.innerText.slice(0,2));
+      }
+    }
+
+    function switchServiceLayout() {
+      if (serviceMedia.matches) {
+        serviceButtons.forEach(button => {
+          const content = document.getElementById('svc-' + button.dataset.service);
+          const item = document.createElement('div');
+          item.className = 'service-mobile-item';
+          serviceNav.insertBefore(item, button);
+          item.appendChild(button);
+          item.appendChild(content);
+          serviceMobileItems.push({item, button, content});
+        });
+        serviceShowcase.style.display = 'none';
+        setActiveService(serviceButtons.find(button => button.dataset.service === 'amazon') || serviceButtons[0]);
+      } else {
+        serviceMobileItems.forEach(({item, button, content}) => {
+          serviceNav.appendChild(button);
+          serviceShowcase.insertBefore(content, shapeZone);
+          item.remove();
+        });
+        serviceMobileItems.length = 0;
+        serviceShowcase.style.display = '';
+        const activeButton = serviceButtons.find(button => button.classList.contains('active')) || serviceButtons[0];
+        setActiveService(activeButton);
+      }
+    }
 
     serviceButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        serviceButtons.forEach(b => b.classList.remove('active'));
-        button.classList.add('active');
-
-        serviceContents.forEach(content => {
-          content.style.display = 'none';
-          content.classList.remove('active');
-        });
-
-        const target = document.getElementById('svc-' + button.dataset.service);
-        target.style.display = 'block';
-        target.classList.add('active');
-
-        createShape(button.innerText.slice(0,2));
-      });
+      button.setAttribute('aria-controls', 'svc-' + button.dataset.service);
+      button.addEventListener('click', () => setActiveService(button, serviceMedia.matches));
     });
+
+    switchServiceLayout();
+    if (serviceMedia.addEventListener) {
+      serviceMedia.addEventListener('change', switchServiceLayout);
+    } else {
+      serviceMedia.addListener(switchServiceLayout);
+    }
 
     document.addEventListener('click', e => {
       if(e.target.classList.contains('chip')){
