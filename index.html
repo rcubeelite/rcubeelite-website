@@ -1364,7 +1364,105 @@
       .mobile-social-links svg{width:21px;height:21px;fill:currentColor}
     }
 
-  </style>
+  
+
+    /* Final mobile viewport and footer overflow correction */
+    @media screen and (max-width: 650px) {
+      html {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip !important;
+        scroll-padding-top: 78px;
+      }
+      body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        overflow-x: clip !important;
+      }
+      header, main, footer, section, .announcement {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .container {
+        width: calc(100% - 32px) !important;
+        max-width: calc(100% - 32px) !important;
+        min-width: 0 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      .grid, .two, .three, .four,
+      .service-spotlight, .contact-card, .footer-grid,
+      .footer-grid > div, .contact-card > div, .form {
+        min-width: 0 !important;
+        max-width: 100% !important;
+      }
+      .contact-card {
+        width: 100% !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        box-sizing: border-box !important;
+      }
+      .form, .form input, .form select, .form textarea, .form button {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      footer {
+        display: block;
+        box-sizing: border-box;
+        overflow-x: clip !important;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      footer .container {
+        box-sizing: border-box;
+      }
+      footer .footer-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        gap: 24px !important;
+        box-sizing: border-box;
+      }
+      footer .footer-grid > div {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+      }
+      footer .footer-brand-logo {
+        display: block;
+        width: min(180px, 100%) !important;
+        height: auto !important;
+        max-height: 90px;
+      }
+      footer p, footer a, footer h4, footer .copyright {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-wrap: break-word;
+      }
+      .sticky-cta {
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        max-width: none !important;
+        box-sizing: border-box;
+      }
+      .mobile-social-links {
+        right: 14px !important;
+        bottom: 88px !important;
+      }
+      img, svg, video, canvas {
+        max-width: 100%;
+      }
+    }
+
+      .form-confirmation{margin:4px 2px 0;padding:13px 15px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;line-height:1.55;font-weight:700}
+    .form-confirmation[hidden]{display:none}
+</style>
 
   <script type="application/ld+json">
   {
@@ -1778,18 +1876,18 @@
           <div>
             <span class="tag" style="background:rgba(255,255,255,.14);color:#ffdca3">HAVE ANY PROJECT?</span>
             <h2>Let’s Talk & Grow Your Business</h2>
-            <p>Get a FREE Amazon Account or Website Audit and discover opportunities to improve performance, increase visibility and drive more sales.</p>
+            <p>Get a FREE Amazon Account or Website Audit and discover opportunities to improve performance, increase visibility and drive more sales..</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="https://wa.me/919328510981?text=Hello%20RCUBE%20ELITE%2C%20I%20am%20interested%20in%20your%20services.%20Please%20contact%20me." target="_blank" rel="noopener">Book Free Consultation</a>
               <a class="btn btn-white" href="#services">View Services</a>
             </div>
           </div>
 
-          <form class="form" onsubmit="event.preventDefault(); const fields=this.querySelectorAll('input, select, textarea'); const msg='Hello RCUBE ELITE, I would like to request a call back. Name: '+fields[0].value+' | Email: '+fields[1].value+' | Service: '+fields[2].value+' | Business details: '+fields[3].value; window.open('https://wa.me/919328510981?text='+encodeURIComponent(msg),'_blank','noopener');">
-            <input type="text" placeholder="Your Name" />
-            <input type="email" placeholder="Email Address" />
-            <select>
-              <option>Service Interested In</option>
+          <form class="form" id="callbackForm">
+            <input type="text" name="customer_name" placeholder="Your Name" autocomplete="name" required />
+            <input type="email" name="customer_email" placeholder="Email Address" autocomplete="email" required />
+            <select name="service_interest" required>
+              <option value="" selected disabled>Service Interested In</option>
               <option>Amazon PPC</option>
               <option>Amazon Account Management</option>
               <option>Website Development</option>
@@ -1797,8 +1895,9 @@
               <option>Creative Content</option>
               <option>Other Services</option>
             </select>
-            <textarea placeholder="Tell us about your business"></textarea>
+            <textarea name="business_details" placeholder="Tell us about your business" required></textarea>
             <button class="btn btn-primary" type="submit">Request Call Back</button>
+            <p class="form-confirmation" id="formConfirmation" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </div>
@@ -1851,6 +1950,47 @@
       <div class="copyright">© 2026 RCUBE ELITE. All Rights Reserved.</div>
     </div>
   </footer>
+
+  <script>
+    // Send complete callback enquiry details to RCUBE ELITE via WhatsApp
+    const callbackForm = document.getElementById('callbackForm');
+    if (callbackForm) {
+      callbackForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!callbackForm.reportValidity()) return;
+
+        const formData = new FormData(callbackForm);
+        const customerName = String(formData.get('customer_name') || '').trim();
+        const customerEmail = String(formData.get('customer_email') || '').trim();
+        const serviceInterest = String(formData.get('service_interest') || '').trim();
+        const businessDetails = String(formData.get('business_details') || '').trim();
+
+        const message = [
+          'Hello RCUBE ELITE Team,',
+          '',
+          'I would like to request a call back. Please find my enquiry details below:',
+          '',
+          'Name: ' + customerName,
+          'Email: ' + customerEmail,
+          'Service Interested In: ' + serviceInterest,
+          'About My Business: ' + businessDetails,
+          '',
+          'Thank you. I look forward to hearing from your team.'
+        ].join('\n');
+
+        const whatsappUrl = 'https://wa.me/919328510981?text=' + encodeURIComponent(message);
+        const confirmation = document.getElementById('formConfirmation');
+        const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+        if (confirmation) {
+          confirmation.textContent = whatsappWindow
+            ? 'Thank you for sharing your query with RCUBE ELITE. Your enquiry details have been prepared in WhatsApp. Please tap Send there to submit your request. Our team will review your information and get back to you as soon as possible.'
+            : 'Thank you for sharing your query with RCUBE ELITE. Please allow WhatsApp to open, then tap Send to submit your enquiry. Our team will review your information and get back to you as soon as possible.';
+          confirmation.hidden = false;
+        }
+      });
+    }
+  </script>
 
   <script>
     // Accessible mobile navigation
