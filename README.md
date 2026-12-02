@@ -1,10 +1,15 @@
-# RCUBE ELITE – GitHub Pages Website
-1. Extract this ZIP.
-2. Upload all files and the `assets` folder inside this folder to the root of your GitHub repository.
-3. Keep `index.html`, `styles.css`, `script.js` and `assets/` together.
-4. GitHub → Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
+RCUBE ELITE - Netlify deployment package
 
-Includes homepage, about, services, client work, contact and individual service pages.
-WhatsApp and telephone: +91 93285 10981. Email: rcubeelite@gmail.com.
-The contact form opens a prefilled email using the visitor's mail application. For automatic enquiry delivery, connect FormSubmit, Formspree or a backend.
-The Client Work page uses illustrative examples, not unverified client results.
+1. Sign in to Netlify.
+2. Open https://app.netlify.com/drop
+3. Drag the extracted folder containing index.html into the drop area.
+4. After deployment, open Site configuration / Domain management and add rcubeelite.co.in.
+5. Choose external DNS provider (keep DNS at GoDaddy).
+6. Use the exact DNS records shown by Netlify for your site. For standard Netlify DNS, the common setup is:
+   A      @      75.2.60.5
+   CNAME  www    YOUR-SITE-NAME.netlify.app
+   Confirm the current values in Netlify before saving, as the dashboard may provide customized records.
+7. In GoDaddy DNS, edit only the website records required by Netlify. Do not delete MX, TXT, or other email verification records.
+8. Wait for DNS verification and enable/confirm HTTPS in Netlify.
+
+Important: The Netlify site name is created during deployment. Replace YOUR-SITE-NAME with the exact Netlify subdomain shown in your dashboard. Do not change nameservers unless you intentionally plan to move all DNS management.
