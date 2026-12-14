@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://rcubeelite.co.in/sitemap.xml
